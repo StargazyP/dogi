@@ -1,0 +1,17 @@
+[project]
+name = "dogi"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+  "click",
+  "requests",
+  "rich",
+  "pyyaml"
+]
+
+[project.scripts]
+dogi = "dogi.cli:cli"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
