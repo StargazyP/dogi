@@ -1,0 +1,13 @@
+LICENSE
+README.md
+pyproject.toml
+dogi/__init__.py
+dogi/cli.py
+dogi.egg-info/PKG-INFO
+dogi.egg-info/SOURCES.txt
+dogi.egg-info/dependency_links.txt
+dogi.egg-info/entry_points.txt
+dogi.egg-info/requires.txt
+dogi.egg-info/top_level.txt
+tests/test_deploy.py
+tests/test_scan.py

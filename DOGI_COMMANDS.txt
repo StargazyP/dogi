@@ -1,0 +1,79 @@
+# DOGI Scan Commands
+생성 시각: 2026-04-13 04:57:25
+프로젝트 경로: /home/jangdonggun/포트폴리오/dogi
+프로젝트 이름: dogi
+
+[스캔 결과]
+- git 저장소: NO
+- docker-compose 파일: YES
+- Dockerfile: NO
+
+==================================================
+1) 기본 환경 점검
+==================================================
+pwd
+ls -la
+python3 --version
+git --version
+docker --version
+docker compose version
+
+==================================================
+2) Docker Compose 실행 명령 템플릿
+==================================================
+# compose 파일이 있으면
+docker compose config
+docker compose build
+docker compose up -d
+docker compose ps
+docker compose logs -f --tail=200
+
+# 컨테이너 쉘 접속 예시
+docker compose exec app sh
+# 또는 이름 직접 지정
+docker exec -it dogi-app-1 sh
+
+# 정리
+docker compose down
+
+==================================================
+3) Dockerfile 기반 단독 실행 템플릿
+==================================================
+docker build -t dogi:local .
+docker run -d --name dogi -p 8000:8000 dogi:local
+docker logs -f dogi
+docker exec -it dogi sh
+docker rm -f dogi
+
+==================================================
+4) Git 브랜치/Push/Merge 템플릿
+==================================================
+# 현재 경로는 git 저장소가 아닙니다.
+git init
+git add .
+git commit -m "chore: initialize repository"
+git branch -M main
+git remote add origin <YOUR_REMOTE_URL>
+git push -u origin main
+
+==================================================
+5) 선택: 초기 docker-compose.yml 생성 템플릿
+==================================================
+cat > docker-compose.yml <<'EOF'
+services:
+  app:
+    image: python:3.11-slim
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    command: bash -lc "python -V && sleep infinity"
+EOF
+
+docker compose up -d
+docker compose exec app sh
+
+==================================================
+주의사항
+==================================================
+- merge/push 전에 반드시 git status와 diff를 확인하세요.
+- 운영 서버에서는 branch protection / PR merge를 권장합니다.
