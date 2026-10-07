@@ -2,7 +2,7 @@
 
 **Docker · Git 배포 CLI** — Ollama는 선택 기능입니다.
 
-[![CI](https://github.com/USER/dogi/actions/workflows/ci.yml/badge.svg)](https://github.com/USER/dogi/actions/workflows/ci.yml)
+[![CI](https://github.com/StargazyP/dogi/actions/workflows/ci.yml/badge.svg)](https://github.com/StargazyP/dogi/actions/workflows/ci.yml)
 
 ## 필수 / 선택
 
@@ -14,7 +14,7 @@
 ## 빠른 시작 (Ollama 없이)
 
 ```bash
-git clone https://github.com/USER/dogi.git
+git clone https://github.com/StargazyP/dogi.git
 cd dogi
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt && pip install -e .
